@@ -4,10 +4,10 @@ patches {
     about {
         name = "Spicetify Android patches"
         description = "Spotify Android customization patches compatible with Morphe"
-        source = "https://github.com/spicetify/morphe-patches"
+        source = "https://github.com/Seregaosm66pon/morphe-patches-adblockify"
         author = "Spicetify"
         contact = "na"
-        website = "https://github.com/spicetify/morphe-patches"
+        website = "https://github.com/Seregaosm66pon/morphe-patches-adblockify"
         license = "GPLv3"
     }
 }

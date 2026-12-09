@@ -181,6 +181,11 @@ public final class PlayerBridge {
         send("GET", uri, new byte[0], result);
     }
 
+    /** A plain cosmos POST, such as {@code sp://ads/v1/testing/playtime}. */
+    static void post(String uri, byte[] body, Result result) {
+        send("POST", uri, body == null ? new byte[0] : body, result);
+    }
+
     /** Status 200 gives {@code done}, anything else {@code failed}; either runs on the bridge thread. */
     private static void send(String action, String uri, byte[] body, Result result) {
         CosmosRouter current = router;

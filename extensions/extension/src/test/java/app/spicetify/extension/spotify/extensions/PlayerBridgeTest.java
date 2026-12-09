@@ -98,6 +98,22 @@ public class PlayerBridgeTest {
     }
 
     @Test
+    public void postSendsAPlainCosmosPost() throws Exception {
+        Answer answer = new Answer();
+        byte[] payload = "{\"value\":-100000000000}".getBytes(UTF_8);
+        PlayerBridge.post("sp://ads/v1/testing/playtime", payload, answer);
+
+        FakeRequest request = router.only();
+        assertEquals("POST", request.action);
+        assertEquals("sp://ads/v1/testing/playtime", request.uri);
+        assertArrayEquals(payload, request.body);
+        request.callback.onResponse(200, "{}".getBytes(UTF_8));
+
+        answer.await();
+        assertEquals("{}", new String(answer.body, UTF_8));
+    }
+
+    @Test
     public void aStatusOtherThan200Fails() throws Exception {
         Answer answer = new Answer();
         PlayerBridge.call(Esperanto.CONTEXT_PLAYER, "SkipNext", new byte[0], answer);

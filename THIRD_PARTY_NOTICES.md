@@ -175,6 +175,11 @@ and no code is copied. Two of the repositories have no license.
 - Writeify:
   [rxri/spicetify-extensions](https://github.com/rxri/spicetify-extensions/tree/5da6cf1bb723f9efd0177f5fa4f4673b9e0c0936/writeify)
   (MIT).
+- adblockify:
+  [rxri/spicetify-extensions](https://github.com/rxri/spicetify-extensions/tree/5da6cf1bb723f9efd0177f5fa4f4673b9e0c0936/adblock)
+  (MIT), adapted for Android `AudioManager` muting and `PlayerBridge` Cosmos `sp://ads/v1/*` requests (no desktop DOM/webpack/CSS code is copied).
+- Block ad slot requests (`AdSlotsPatch.kt`, `AdSlots.java`, `scripts/verify_ad_slots.py`):
+  adapted from [spicetify/morphe-patches#47](https://github.com/spicetify/morphe-patches/pull/47) (GPL-3.0).
 
 ## APK reverse engineering skill
 

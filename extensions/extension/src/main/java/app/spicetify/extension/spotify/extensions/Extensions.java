@@ -20,6 +20,7 @@ public final class Extensions {
     public static final String RANDOM_SONG = "random_song";
     public static final String SHUFFLE_PLUS = "shuffle_plus";
     public static final String HIDE_PODCASTS = "hide_podcasts";
+    public static final String ADBLOCKIFY = "adblockify";
 
     /** Every extension, in the order Spicetify settings lists them. Only {@link #add} fills it. */
     static final List<Port> PORTS = new ArrayList<>();
@@ -73,6 +74,7 @@ public final class Extensions {
         add(SkipSongPart::new);
         add(PlayNext::new);
         add(QueueTime::new);
+        add(Adblockify::new);
 
         try {
             TrashBin.register();
