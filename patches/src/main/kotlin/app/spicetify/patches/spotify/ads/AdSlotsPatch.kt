@@ -2,6 +2,7 @@ package app.spicetify.patches.spotify.ads
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.BytecodePatchContext
@@ -16,6 +17,7 @@ import app.spicetify.patches.spotify.spotifyCompatibility
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
@@ -113,6 +115,22 @@ private fun BytecodePatchContext.hookAdSlots(suppressMethod: String) {
     val types = instructions.mapNotNull { ((it as? ReferenceInstruction)?.reference as? TypeReference)?.type }
     if ("sponsored_context_switch" !in strings || requestJob !in types) {
         throw PatchException("$dispatcher->a no longer builds the ad slot request job.")
+    }
+
+    // If both Block ad slot requests and (no settings) are selected, keep settings-backed suppress.
+    val existingHookIndex = instructions.indexOfFirst {
+        val ref = (it as? ReferenceInstruction)?.reference as? MethodReference
+        ref?.definingClass == EXTENSION_AD_SLOTS
+    }
+    if (existingHookIndex >= 0) {
+        val existingMethod = ((instructions[existingHookIndex] as ReferenceInstruction).reference as MethodReference).name
+        if (existingMethod != suppressMethod && suppressMethod == "suppress") {
+            method.replaceInstruction(
+                existingHookIndex,
+                "invoke-static {v0, v1}, $EXTENSION_AD_SLOTS->suppress(Ljava/lang/String;Ljava/lang/String;)Z",
+            )
+        }
+        return
     }
 
     val first = method.getInstruction(0)
