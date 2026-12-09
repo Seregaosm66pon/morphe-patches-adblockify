@@ -65,7 +65,7 @@ final class Adblockify extends Port {
                 manager.adjustStreamVolume(AudioManager.STREAM_MUSIC,
                         mute ? AudioManager.ADJUST_MUTE : AudioManager.ADJUST_UNMUTE, 0);
                 return true;
-            } catch (SecurityException | RuntimeException e) {
+            } catch (RuntimeException e) {
                 Log.w("Spicetify", "adblockify couldn't change media mute state", e);
                 return false;
             }
