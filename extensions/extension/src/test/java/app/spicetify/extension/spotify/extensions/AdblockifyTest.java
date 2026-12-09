@@ -33,6 +33,7 @@ public class AdblockifyTest {
 
     @Before
     public void setUp() {
+        Extensions.preferences(context).edit().clear().commit();
         context.deleteSharedPreferences("spicetify_extensions");
         Extensions.setAppContext(context);
         router = new PlayerBridgeTest.FakeRouter();
@@ -41,6 +42,9 @@ public class AdblockifyTest {
         now = new AtomicLong(100_000L);
         Adblockify.setTestHooks(audio, now::get);
         Extensions.setOn(context, Extensions.ADBLOCKIFY, false);
+        Adblockify.setMuteAdsEnabled(context, true);
+        Adblockify.setCosmosEnabled(context, true);
+        Adblockify.setSkipAdsEnabled(context, false);
         Adblockify.resetCountersForTest();
     }
 

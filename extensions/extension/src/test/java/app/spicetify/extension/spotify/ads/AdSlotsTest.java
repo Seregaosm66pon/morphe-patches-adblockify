@@ -15,6 +15,7 @@ public class AdSlotsTest {
     @Before
     public void initialize() {
         var app = RuntimeEnvironment.getApplication();
+        app.getSharedPreferences("spicetify_patch_settings", android.content.Context.MODE_PRIVATE).edit().clear().commit();
         app.deleteSharedPreferences("spicetify_patch_settings");
         PatchSettings.initialize(app);
     }

@@ -156,9 +156,13 @@ final class Adblockify extends Port {
         Esperanto.PlayerState current = PlayerBridge.lastState();
         if (current != null) handleState(app, current);
         if (isCosmosEnabled(app)) {
-            PlayerBridge.post(() -> triggerCosmosReset(app, false));
+            long now = clock.millis();
+            if (now - lastCosmosAt >= COSMOS_COOLDOWN_MILLIS) {
+                lastCosmosAt = now;
+                PlayerBridge.post(() -> triggerCosmosReset(app, false));
+            }
         } else {
-            refreshStatus(false);
+            refreshStatus(current != null && current.advertisement);
         }
     }
 
@@ -193,6 +197,7 @@ final class Adblockify extends Port {
         if (newAd && isCosmosEnabled(app)) {
             long now = clock.millis();
             if (now - lastCosmosAt >= COSMOS_COOLDOWN_MILLIS) {
+                lastCosmosAt = now;
                 PlayerBridge.post(() -> triggerCosmosReset(app, false));
             }
         }
