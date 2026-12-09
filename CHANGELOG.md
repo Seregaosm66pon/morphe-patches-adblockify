@@ -1,3 +1,15 @@
+## [1.5.0](https://github.com/Seregaosm66pon/morphe-patches-adblockify/compare/v1.4.0...v1.5.0) (2026-12-09)
+
+### 🐛 Bug Fixes
+
+* remove redundant SecurityException in Adblockify multi-catch ([923c9e7](https://github.com/Seregaosm66pon/morphe-patches-adblockify/commit/923c9e7428f0d826ceb3ee3dfb36c49c36aef45b))
+* tune Gradle memory and CI Robolectric mirror, harden Adblockify tests ([9fabfdf](https://github.com/Seregaosm66pon/morphe-patches-adblockify/commit/9fabfdf5966b7260772a36fba52b8b28ce27b9da))
+
+### ✨ New Features
+
+* give the extensions that are on their own settings page ([a4741a4](https://github.com/Seregaosm66pon/morphe-patches-adblockify/commit/a4741a4f71a01f35c1b99d6a29db5ed12269d05e))
+* port adblockify for Android and integrate ad-slot request blocking ([93a2343](https://github.com/Seregaosm66pon/morphe-patches-adblockify/commit/93a234313662f3e2ca9f24b20b475a890629c9a4))
+
 ## [1.4.0](https://github.com/spicetify/morphe-patches/compare/v1.3.0...v1.4.0) (2026-12-07)
 
 ### 🐛 Bug Fixes
