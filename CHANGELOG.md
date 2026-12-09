@@ -1,3 +1,9 @@
+## [1.5.1](https://github.com/Seregaosm66pon/morphe-patches-adblockify/compare/v1.5.0...v1.5.1) (2026-12-09)
+
+### 🐛 Bug Fixes
+
+* avoid crashing when both ad slot patches are selected ([c3c45d5](https://github.com/Seregaosm66pon/morphe-patches-adblockify/commit/c3c45d5f4b64781f6d51a5991b2fc91f21609d8b))
+
 ## [1.5.0](https://github.com/Seregaosm66pon/morphe-patches-adblockify/compare/v1.4.0...v1.5.0) (2026-12-09)
 
 ### 🐛 Bug Fixes
